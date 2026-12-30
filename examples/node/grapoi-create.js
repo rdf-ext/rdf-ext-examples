@@ -11,7 +11,8 @@ const ns = {
   rdf: rdf.namespace('http://www.w3.org/1999/02/22-rdf-syntax-ns#')
 }
 
-// create a Grapoi object for House and add triples
+// create a Grapoi object that points to House and add triples with House as subject
+// the callbacks get a Grapoi object that points to the added object, to add nested triples
 const house = rdf.grapoi({ term: ns.house('gregory-house') })
   .addOut(ns.rdf.type, ns.schema.Person)
   .addOut(ns.schema.familyName, rdf.literal('House'))
@@ -19,6 +20,7 @@ const house = rdf.grapoi({ term: ns.house('gregory-house') })
   .addOut(ns.schema.homeLocation, ns.housePlace('221b-baker-street'), bakerStreet => {
     bakerStreet
       .addOut(ns.rdf.type, ns.schema.Place)
+      // a blank node is created if no object is given
       .addOut(ns.schema.address, address => {
         address
           .addOut(ns.rdf.type, ns.schema.PostalAddress)
@@ -27,4 +29,5 @@ const house = rdf.grapoi({ term: ns.house('gregory-house') })
       })
   })
 
+// no dataset was given, so Grapoi created one
 console.log(house.dataset.toString())
