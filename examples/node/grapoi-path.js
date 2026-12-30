@@ -1,5 +1,5 @@
 /**
- * Traverse a graph with Grapoi and analyse the quads of the path.
+ * Traverse a graph with Grapoi and analyze the quads of the path.
  */
 
 import { triples as housemd } from 'housemd'
@@ -13,19 +13,21 @@ const ns = {
   rdf: rdf.namespace('http://www.w3.org/1999/02/22-rdf-syntax-ns#')
 }
 
-// create a Grapoi object for House
+// create a Grapoi object that points to House
 const house = rdf.grapoi({ dataset, term: ns.house('gregory-house') })
 
-// traverse to the address
+// traverse to the address, Grapoi keeps track of all quads on the way
 const address = house
   .out(ns.schema.homeLocation)
   .out(ns.schema.address)
 
-// trim the path, traverse one level s->o, returns all traversed quads
+// - trim the path, otherwise the quads from House to the address would be included
+// - traverse s->o over all predicates
+// - get all traversed quads
 const addressQuads = address
   .trim()
   .out()
   .quads()
 
-console.log('address of the guy named Gregory:')
+console.log('address of Gregory House:')
 console.log(rdf.dataset(addressQuads).toString())

@@ -7,5 +7,5 @@ const quads = housemd({ factory: rdf })
 // load the quads into a RDF/JS dataset
 const dataset = rdf.dataset(quads)
 
-// dump the content of the dataset to the console
+// print the dataset as canonical N-Quads, the output is sorted and has stable blank node labels
 console.log(dataset.toCanonical())

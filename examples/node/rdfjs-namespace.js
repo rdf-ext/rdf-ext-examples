@@ -1,5 +1,6 @@
 /**
  * Use the namespace builder to create NamedNode objects.
+ * The result is the same as in the rdfjs-basics.js example file, but with less code.
  */
 
 import rdf from 'rdf-ext'
@@ -12,12 +13,12 @@ const ns = {
   rdf: rdf.namespace('http://www.w3.org/1999/02/22-rdf-syntax-ns#')
 }
 
-// create RDF/JS NamedNode and BlankNode subjects
+// call the builder as a function if the name isn't a valid JavaScript identifier
 const house = ns.house('gregory-house')
 const bakerStreet = ns.housePlace('221b-baker-street')
 const address = rdf.blankNode()
 
-// use the defined namespaces to create RDF/JS Quads
+// otherwise, the name can be used like a property, for example ns.schema.Person
 const housePersonQuad = rdf.quad(house, ns.rdf.type, ns.schema.Person)
 const houseFamilyNameQuad = rdf.quad(house, ns.schema.familyName, rdf.literal('House'))
 const houseGivenNameQuad = rdf.quad(house, ns.schema.givenName, rdf.literal('Gregory'))
